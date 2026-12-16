@@ -1,18 +1,25 @@
 # Campus Service and Resource Management System
 
-A Java console application for managing campus service requests: room bookings, equipment loans and technical support. Each request follows a status workflow with validation and approval rules.
+A Java application for managing campus service requests: room bookings, equipment loans and technical support. Each request follows a status workflow with validation and approval rules.
+
+The application has two interfaces that use the same logic:
+
+- a **console interface (CLI)** with a text menu
+- a **graphical interface (GUI)** built with Java Swing
 
 **Author:** Deaconu Mihai Alexandru
 
 ## Technologies and concepts
 
-- Java (standard library only: `Scanner`, `ArrayList`)
+- Java (standard library only: `Scanner`, `ArrayList`, Swing)
 - Abstract classes and inheritance
 - Interfaces
 - Method overriding and overloading
 - Runtime polymorphism
 - Non-static inner class
 - Input validation and exception handling (`try-catch`)
+- Swing GUI with event handling (`ActionListener`, `MouseAdapter`)
+- Separation between the logic (`RequestManager`) and the interfaces (`Main`, `MainGUI`)
 
 ## Class diagram
 
@@ -28,13 +35,19 @@ Compile all the classes:
 javac pp/*.java
 ```
 
-Run the program:
+Run the console version:
 
 ```
 java pp.Main
 ```
 
-It can also be run from an IDE (for example Eclipse) by running `Main.java`.
+Run the graphical version:
+
+```
+java pp.MainGUI
+```
+
+They can also be run from an IDE (for example Eclipse) by running `Main.java` or `MainGUI.java`.
 
 ## Main features
 
@@ -46,6 +59,31 @@ It can also be run from an IDE (for example Eclipse) by running `Main.java`.
 6. Cancel a request (it only changes the status, the request is not deleted)
 7. Display a summary with the total number of requests, the number in each status and the number of each type
 0. Exit the application
+
+## Graphical interface
+
+![GUI](gui_screenshot.png)
+
+The GUI has a menu on the left with the same options as the CLI: Create request, Display all, Display by ID, Search, Change status, Cancel request, Summary and Exit.
+
+- Every action opens a form with all the fields that need to be completed.
+- Fixed values (priority, urgency, request type, status) are chosen from a list, so they cant be written wrong.
+- The requests are displayed in the center of the window, in the same format as in the CLI.
+- Errors are shown in dialog windows with the same messages as in the CLI.
+- The buttons change color when the mouse is over them.
+
+## Project structure
+
+| Class | Role |
+|---|---|
+| `ServiceRequest` | abstract class with the common fields and methods |
+| `RoomBookingRequest`, `EquipmentLoanRequest`, `TechnicalSupportRequest` | the 3 types of requests |
+| `Approvable` | interface for the requests that need approval |
+| `RequestManagement` | interface with the main operations |
+| `RequestManager` | all the rules and the list of requests, used by both interfaces |
+| `InputValidator` | checks the date and time format in the GUI |
+| `Main` | console interface |
+| `MainGUI` | graphical interface (Swing) |
 
 ## Input formats
 

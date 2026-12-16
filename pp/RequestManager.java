@@ -242,4 +242,93 @@ public class RequestManager implements RequestManagement{
 		System.out.println("Equipment Loan: " + equipment);
 		System.out.println("Technical Support: " + technical);
 	}
+	// Returns the list with all the requests, used by the GUI
+	public ArrayList<ServiceRequest> getRequests() {
+		return requests;
+	}
+	// Returns a list with the requests that have the given requester name
+		public ArrayList<ServiceRequest> findByName(String name) {
+			ArrayList<ServiceRequest> result = new ArrayList<>();
+			for (int i = 0; i < requests.size(); i++) {
+				ServiceRequest a = requests.get(i);
+				if (a.getName().equals(name)) {
+					result.add(a);
+				}
+			}
+			return result;
+		}
+		// Returns a list with the requests that have the given type
+		public ArrayList<ServiceRequest> findByType(String type) {
+			ArrayList<ServiceRequest> result = new ArrayList<>();
+			for (int i = 0; i < requests.size(); i++) {
+				ServiceRequest a = requests.get(i);
+				if (a.getRequestType().equals(type)) {
+					result.add(a);
+				}
+			}
+			return result;
+		}
+		// Returns a list with the requests that have the given priority
+		public ArrayList<ServiceRequest> findByPriority(String priority) {
+			ArrayList<ServiceRequest> result = new ArrayList<>();
+			for (int i = 0; i < requests.size(); i++) {
+				ServiceRequest a = requests.get(i);
+				if (a.getPriority().equals(priority)) {
+					result.add(a);
+				}
+			}
+			return result;
+		}
+		// Returns a list with the requests that have the given status
+		public ArrayList<ServiceRequest> findByStatus(String status) {
+			ArrayList<ServiceRequest> result = new ArrayList<>();
+			for (int i = 0; i < requests.size(); i++) {
+				ServiceRequest a = requests.get(i);
+				if (a.getStatus().equals(status)) {
+					result.add(a);
+				}
+			}
+			return result;
+		}
+		// Returns the summary as a text with the number of requests for every status and type
+		public String getSummary() {
+			int submitted = 0, underReview = 0, approved = 0, rejected = 0, completed = 0, cancelled = 0;
+			int room = 0, equipment = 0, technical = 0;
+			for (int i = 0; i < requests.size(); i++) {
+				ServiceRequest a = requests.get(i);
+				String status = a.getStatus();
+				String type = a.getRequestType();
+				if (status.equals("SUBMITTED")) {
+					submitted++;
+				} else if (status.equals("UNDER_REVIEW")) {
+					underReview++;
+				} else if (status.equals("APPROVED")) {
+					approved++;
+				} else if (status.equals("REJECTED")) {
+					rejected++;
+				} else if (status.equals("COMPLETED")) {
+					completed++;
+				} else if (status.equals("CANCELLED")) {
+					cancelled++;
+				}
+				if (type.equals("Room Booking")) {
+					room++;
+				} else if (type.equals("Equipment Loan")) {
+					equipment++;
+				} else if (type.equals("Technical Support")) {
+					technical++;
+				}
+			}
+			String text = "Total requests: " + requests.size() + "\n\n";
+			text = text + "SUBMITTED: " + submitted + "\n";
+			text = text + "UNDER_REVIEW: " + underReview + "\n";
+			text = text + "APPROVED: " + approved + "\n";
+			text = text + "REJECTED: " + rejected + "\n";
+			text = text + "COMPLETED: " + completed + "\n";
+			text = text + "CANCELLED: " + cancelled + "\n\n";
+			text = text + "Room Booking: " + room + "\n";
+			text = text + "Equipment Loan: " + equipment + "\n";
+			text = text + "Technical Support: " + technical;
+			return text;
+		}
 }
